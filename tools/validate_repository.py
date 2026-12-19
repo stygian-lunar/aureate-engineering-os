@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the Engineering OS Phase 1 repository structure."""
 
+import json
 from pathlib import Path
 
 
@@ -44,6 +45,29 @@ REQUIRED_TEMPLATE_FILES = (
     "agents/templates/SKILL.md.template",
 )
 
+REQUIRED_PHASE2_FILES = (
+    ".github/agents/security-lead.agent.md",
+    ".github/agents/security-auditor.agent.md",
+    ".github/agents/vulnerability-hunter.agent.md",
+    ".github/agents/remediation-engineer.agent.md",
+    ".github/agents/independent-security-verifier.agent.md",
+    ".github/skills/secure-code-review/SKILL.md",
+    ".github/skills/vulnerability-discovery/SKILL.md",
+    ".github/skills/vulnerability-triage/SKILL.md",
+    ".github/skills/java-spring-security/SKILL.md",
+    ".github/skills/python-security/SKILL.md",
+    ".github/skills/api-security/SKILL.md",
+    ".github/skills/dependency-vulnerability-analysis/SKILL.md",
+    ".github/skills/security-remediation/SKILL.md",
+    ".github/skills/independent-security-verification/SKILL.md",
+    "tools/acise/scanner_inventory.json",
+    "tools/acise/scanner_validation.py",
+    "tools/acise/vulnerability_lifecycle.py",
+    "tools/acise/evaluate_security_fixtures.py",
+    "governance/approval-matrix.md",
+    "governance/vulnerability-lifecycle.md",
+)
+
 
 def validate_frontmatter(path: Path, required_fields: tuple[str, ...]) -> list[str]:
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
@@ -75,6 +99,10 @@ def validate(root: Path) -> list[str]:
         path = root / relative
         if not path.is_file():
             errors.append("missing file: " + relative)
+    for relative in REQUIRED_PHASE2_FILES:
+        path = root / relative
+        if not path.is_file():
+            errors.append("missing file: " + relative)
 
     read_only = root / "agents/templates/read-only.agent.md.template"
     errors.extend(validate_frontmatter(read_only, ("name", "description", "tools")))
@@ -99,6 +127,32 @@ def validate(root: Path) -> list[str]:
             errors.append(
                 "skill template must document the supported argument-hint field"
             )
+
+    for path in sorted((root / ".github/agents").glob("*.agent.md")):
+        errors.extend(validate_frontmatter(path, ("name", "description", "tools", "target")))
+
+    for path in sorted((root / ".github/skills").glob("*/SKILL.md")):
+        errors.extend(validate_frontmatter(path, ("name", "description")))
+        text = path.read_text(encoding="utf-8")
+        name_line = next(
+            (line for line in text.splitlines() if line.startswith("name: ")),
+            "",
+        )
+        if name_line:
+            declared_name = name_line.split(":", 1)[1].strip()
+            if declared_name != path.parent.name:
+                errors.append(
+                    "skill name does not match directory: {}".format(path.as_posix())
+                )
+
+    inventory_path = root / "tools/acise/scanner_inventory.json"
+    if inventory_path.is_file():
+        try:
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+            if len(inventory.get("scanners", [])) != 8:
+                errors.append("scanner inventory must contain exactly 8 named scanners")
+        except json.JSONDecodeError as exc:
+            errors.append("invalid scanner inventory JSON: {}".format(exc))
     return errors
 
 

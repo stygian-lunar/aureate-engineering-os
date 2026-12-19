@@ -38,3 +38,13 @@ in later milestones.
 | AI Research and Knowledge | Agent Architecture Specialist | Agent configuration |
 | AI Research and Knowledge | Model Licence Auditor | Read-only |
 | AI Research and Knowledge | Documentation Engineer | Documentation |
+
+## Phase 2 security custom agents
+
+| Agent | Location | Permission |
+| --- | --- | --- |
+| Security Lead | `.github/agents/security-lead.agent.md` | Read/search, agent coordination, todo tracking |
+| Security Auditor | `.github/agents/security-auditor.agent.md` | Read/search only |
+| Vulnerability Hunter | `.github/agents/vulnerability-hunter.agent.md` | Read/search only |
+| Remediation Engineer | `.github/agents/remediation-engineer.agent.md` | Read/search/edit/execute within assignment |
+| Independent Security Verifier | `.github/agents/independent-security-verifier.agent.md` | Read/search only |

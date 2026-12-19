@@ -17,7 +17,28 @@
 
 ### Pending
 
-- None. Phase 1 checks and baseline review fixes are complete.
+- Live Copilot agent, skill, and hook discovery has not been executable in this environment.
+- Live third-party scanners remain unavailable until explicitly installed and pinned.
+- Independent human review is required for security findings and protected actions.
+
+### Phase 2 security foundation - 2026-12-19
+
+- Added five least-privilege Security Department custom agents.
+- Added nine actionable Agent Skills.
+- Added a machine-readable eight-scanner inventory and local availability validator.
+- Added the `NEW -> TRIAGED -> ASSIGNED -> IN_PROGRESS -> FIX_SUBMITTED -> VERIFYING -> CLOSED`
+  lifecycle with supporting states.
+- Added safe remediation and approval-matrix documentation.
+- Added seven isolated security fixtures and deterministic fixture evaluation.
+
+### Phase 2 validation evidence
+
+- Repository structure validation: passed.
+- Unit tests: 9 passed.
+- Python compileall: passed.
+- Isolated fixture evaluation: 7 fixtures detectable.
+- Scanner discovery: 8 scanners reported `UNAVAILABLE`; no clean-scan claim is made.
+- Scanner discovery exited with status 2 for missing tooling, as designed.
 
 ### Baseline
 

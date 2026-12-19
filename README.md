@@ -9,8 +9,9 @@ This repository contains no Aureate application runtime or business logic.
 ## Phase status
 
 Phase 1 establishes the repository structure, governance, architecture,
-Copilot configuration strategy, and validation system. Phase 2 will add the
-initial executable security foundation.
+Copilot configuration strategy, and validation system. Phase 2 adds the first
+functional Security Department configuration, lifecycle model, scanner
+inventory, and isolated fixture evaluation.
 
 ## Repository layout
 

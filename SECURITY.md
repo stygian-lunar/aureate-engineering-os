@@ -41,3 +41,15 @@ The finding implementer may not approve closure.
 Stop and escalate for unclear root causes, repeated failures, destructive
 operations, policy changes, secrets or privileged credentials, irreversible
 deployment requests, or deployment to public systems without approval.
+
+## Autonomous remediation limit
+
+Remediation agents may make at most two bounded attempts for one finding.
+After two failed attempts, stop and escalate. The implementing agent may never
+approve closure; independent verification is mandatory.
+
+## Suppression and accepted risk
+
+Findings may not be suppressed or downgraded to avoid a release block. An
+accepted-risk decision requires explicit human authorization, scope, expiry,
+compensating controls, and evidence.

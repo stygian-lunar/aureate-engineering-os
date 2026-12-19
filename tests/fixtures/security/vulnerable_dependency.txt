@@ -1,0 +1,1 @@
+example-vulnerable-package==1.0.0

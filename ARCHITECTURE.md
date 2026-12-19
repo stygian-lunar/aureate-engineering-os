@@ -35,3 +35,20 @@ an LLM.
 Agents are role-specific Copilot custom agents or skills. Read-only agents use
 only read/search tools. Modifying agents operate on explicit scoped inputs.
 Security implementation and verification remain separate roles.
+
+## Phase 2 security department
+
+The Security Department contains a coordinating lead, read-only auditor,
+read-only vulnerability hunter, scoped remediation engineer, and read-only
+independent verifier. Skills provide review procedures but do not execute
+scanner or remediation commands unless invoked with explicit authorization.
+
+ACISE currently provides:
+
+- Scanner inventory and local executable discovery.
+- Finding and lifecycle data structures.
+- Isolated deterministic security fixtures.
+- A fixture evaluation workflow.
+
+Scanner findings are normalized from deterministic tools. Agent analysis
+supplements evidence and cannot replace it.

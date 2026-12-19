@@ -1,0 +1,109 @@
+{
+  "version_policy": "No scanner is installed or pinned by this repository. Adoption requires a reviewed version, provenance, checksum or package pin, platform test, and maintenance-status review.",
+  "scanners": [
+    {
+      "name": "Semgrep",
+      "category": "SAST",
+      "license": "LGPL-2.1 for semgrep OSS; separate Semgrep platform terms may apply",
+      "maintainer": "Semgrep Inc.",
+      "commands": ["semgrep"],
+      "version_args": ["--version"],
+      "help_args": ["--help"],
+      "platform": "macOS arm64, Linux, CI",
+      "paid_required": false,
+      "source": "https://github.com/semgrep/semgrep",
+      "usage": "Run local OSS rules against source and fixtures"
+    },
+    {
+      "name": "Gitleaks",
+      "category": "Secret detection",
+      "license": "MIT",
+      "maintainer": "Gitleaks contributors",
+      "commands": ["gitleaks"],
+      "version_args": ["version"],
+      "help_args": ["--help"],
+      "platform": "macOS arm64, Linux, CI",
+      "paid_required": false,
+      "source": "https://github.com/gitleaks/gitleaks",
+      "usage": "Scan repository or Git history for secret patterns"
+    },
+    {
+      "name": "Trivy",
+      "category": "Container and filesystem",
+      "license": "Apache-2.0",
+      "maintainer": "Aqua Security",
+      "commands": ["trivy"],
+      "version_args": ["--version"],
+      "help_args": ["--help"],
+      "platform": "macOS arm64, Linux, containers",
+      "paid_required": false,
+      "source": "https://github.com/aquasecurity/trivy",
+      "usage": "Scan local filesystem, dependencies, and container images"
+    },
+    {
+      "name": "OSV-Scanner",
+      "category": "Dependency advisory",
+      "license": "Apache-2.0",
+      "maintainer": "Google Open Source Security",
+      "commands": ["osv-scanner"],
+      "version_args": ["--version"],
+      "help_args": ["--help"],
+      "platform": "macOS arm64, Linux, CI",
+      "paid_required": false,
+      "source": "https://github.com/google/osv-scanner",
+      "usage": "Match lockfiles and dependencies against OSV advisories"
+    },
+    {
+      "name": "Bandit",
+      "category": "Python SAST",
+      "license": "Apache-2.0",
+      "maintainer": "PyCQA",
+      "commands": ["bandit"],
+      "version_args": ["--version"],
+      "help_args": ["--help"],
+      "platform": "macOS arm64, Linux, Python",
+      "paid_required": false,
+      "source": "https://github.com/PyCQA/bandit",
+      "usage": "Scan Python source for common insecure patterns"
+    },
+    {
+      "name": "SpotBugs",
+      "category": "Java bytecode SAST",
+      "license": "LGPL-2.1",
+      "maintainer": "SpotBugs community",
+      "commands": ["spotbugs"],
+      "version_args": ["-version"],
+      "help_args": ["-help"],
+      "platform": "macOS arm64, Linux, Java",
+      "paid_required": false,
+      "source": "https://github.com/spotbugs/spotbugs",
+      "usage": "Analyze compiled Java bytecode and bytecode plugins"
+    },
+    {
+      "name": "OWASP Dependency-Check",
+      "category": "Dependency SAST",
+      "license": "Apache-2.0",
+      "maintainer": "OWASP",
+      "commands": ["dependency-check", "dependency-check.sh"],
+      "version_args": ["--version"],
+      "help_args": ["--help"],
+      "platform": "macOS arm64, Linux, Java or standalone",
+      "paid_required": false,
+      "source": "https://github.com/dependency-check/DependencyCheck",
+      "usage": "Identify vulnerable dependencies and third-party components"
+    },
+    {
+      "name": "OWASP ZAP",
+      "category": "DAST",
+      "license": "Apache-2.0",
+      "maintainer": "OWASP ZAP community",
+      "commands": ["zap.sh", "zaproxy", "zap"],
+      "version_args": ["-version"],
+      "help_args": ["-help"],
+      "platform": "macOS, Linux, Docker",
+      "paid_required": false,
+      "source": "https://github.com/zaproxy/zaproxy",
+      "usage": "Test explicitly authorized local HTTP fixtures and applications"
+    }
+  ]
+}

@@ -24,3 +24,19 @@ and uv were not found in this environment.
 Before integration, record version, licence, provenance, supported platforms,
 installation method, and least-privilege usage. AI is not a release gate or
 security control by itself.
+
+## Phase 2 scanner assessment
+
+| Scanner | Category | License | macOS arm64 assessment | Current status |
+| --- | --- | --- | --- | --- |
+| Semgrep OSS | SAST | LGPL-2.1 | Compatible; OSS binary/package possible | Unavailable |
+| Gitleaks | Secret detection | MIT | Compatible native binary | Unavailable |
+| Trivy | Filesystem/container | Apache-2.0 | Compatible native binary | Unavailable |
+| OSV-Scanner | Dependency advisory | Apache-2.0 | Compatible native binary | Unavailable |
+| Bandit | Python SAST | Apache-2.0 | Python package, Python 3.9 compatibility | Unavailable |
+| SpotBugs | Java bytecode SAST | LGPL-2.1 | Java-based | Unavailable |
+| OWASP Dependency-Check | Dependency SAST | Apache-2.0 | Java-based CLI | Unavailable |
+| OWASP ZAP | DAST | Apache-2.0 | Native or Docker on macOS arm64 | Unavailable |
+
+No paid service is required. Local validation reports all eight as `UNAVAILABLE`
+because their executables were not found in `PATH`.

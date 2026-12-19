@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Semgrep",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  },
+  {
+    "name": "Gitleaks",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  },
+  {
+    "name": "Trivy",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  },
+  {
+    "name": "OSV-Scanner",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  },
+  {
+    "name": "Bandit",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  },
+  {
+    "name": "SpotBugs",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  },
+  {
+    "name": "OWASP Dependency-Check",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  },
+  {
+    "name": "OWASP ZAP",
+    "status": "UNAVAILABLE",
+    "reason": "No supported executable found in PATH"
+  }
+]

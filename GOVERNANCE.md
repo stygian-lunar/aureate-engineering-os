@@ -38,3 +38,7 @@ Supporting states: `FALSE_POSITIVE`, `ACCEPTED_RISK`, `BLOCKED`, `REOPENED`.
 
 Closing a high or critical finding requires independent verification and
 regression evidence. Accepted risk requires a named approver and expiry.
+
+The detailed state machine is in
+[vulnerability-lifecycle.md](governance/vulnerability-lifecycle.md), and the
+approval matrix is in [approval-matrix.md](governance/approval-matrix.md).
