@@ -17,8 +17,12 @@
 
 ### Pending
 
-- Complete an independently reviewed, committed Phase 1 baseline.
-- Re-run all Phase 1 validation after the independent-review fixes.
+- None. Phase 1 checks and baseline review fixes are complete.
+
+### Baseline
+
+- Phase 1 baseline commit: `1f0d24c`
+- Independent review evidence: `evidence/independent-phase1-review.txt`
 
 ### Known limitations
 

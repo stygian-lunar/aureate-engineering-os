@@ -23,6 +23,9 @@ Validation:
 - `python3 -m unittest discover -s tests -p 'test_*.py'`: 4 tests passed
 - `git diff --check`: passed
 
+Baseline commit:
+- `1f0d24c` - Establish Aureate Engineering OS Phase 1 foundation
+
 Environment limitation:
 - VS Code CLI and GitHub CLI were unavailable, so live Copilot discovery and
   hook execution could not be performed locally.
