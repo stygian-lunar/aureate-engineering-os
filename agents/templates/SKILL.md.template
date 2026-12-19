@@ -1,0 +1,32 @@
+---
+name: <skill-name>
+description: <What this skill does and when an agent should use it>
+argument-hint: "[target]"
+user-invocable: true
+disable-model-invocation: false
+context: inline
+---
+# <Skill Title>
+
+## Purpose
+
+Define the bounded task this skill performs.
+
+## Inputs
+
+- `<target>` or the relevant repository path
+- Any required policy or evidence
+
+## Procedure
+
+1. Inspect only authorized inputs.
+2. Diagnose from deterministic evidence.
+3. Apply a bounded procedure.
+4. Run relevant tests or validation.
+5. Record evidence and limitations.
+
+## Restrictions
+
+- Do not claim success without execution evidence.
+- Do not weaken tests or disable controls.
+- Escalate missing authorization or unsafe operations.
